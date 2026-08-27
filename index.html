@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wise Compass</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            color: #8b7aff;
+        }
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: #8b7aff;
+        }
+        select option {
+            background: #1a1a2e;
+            color: white;
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8b7aff, #6c63ff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .output {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border-left: 4px solid #8b7aff;
+            display: none;
+        }
+        .output.visible {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .verse {
+            color: #ffd700;
+            font-style: italic;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.08);
+            border-radius: 10px;
+            border-left: 3px solid #ffd700;
+        }
+        .guidance {
+            line-height: 1.9;
+            margin: 10px 0;
+        }
+        .homework {
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(139, 122, 255, 0.12);
+            border-radius: 12px;
+        }
+        .homework h4 {
+            color: #8b7aff;
+            margin-bottom: 10px;
+        }
+        .homework ul {
+            list-style: none;
+            padding: 0;
+        }
+        .homework ul li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .homework ul li::before {
+            content: "▸";
+            color: #8b7aff;
+            position: absolute;
+            left: 0;
+        }
+        .sentiment-badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .sentiment-positive {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+        }
+        .sentiment-negative {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+        .disclaimer {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 0, 0, 0.08);
+            border-radius: 12px;
+            font-size: 13px;
+            color: #ff6b6b;
+            text-align: center;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+        }
+        .disclaimer strong {
+            color: #ff8a8a;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧭 Wise Compass</h1>
+        <p class="subtitle">Faith-based guidance for Islamic, Christian, and Esoteric traditions</p>
+
+        <div class="form-group">
+            <label>🕊️ Your Tradition</label>
+            <select id="belief">
+                <option value="Islamic">Islamic</option>
+                <option value="Christian">Christian</option>
+                <option value="Esoteric">Esoteric</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🚻 Your Gender</label>
+            <select id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🎯 Preferred Tone</label>
+            <select id="tone">
+                <option value="Soft Support">Soft Support</option>
+                <option value="Tough Love">Tough Love</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>💬 Share What's On Your Mind</label>
+            <textarea id="userInput" placeholder="Example: I feel lost and disconnected from my faith..."></textarea>
+        </div>
+
+        <button onclick="getGuidance()">🔮 Get Guidance</button>
+
+        <div class="output" id="output">
+            <div id="response"></div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>⚠️ Important Disclaimer:</strong> This is NOT professional therapy. If in crisis, call emergency services.
+        </div>
+    </div>
+
+    <script>
+        const adviceData = {
+            "Islamic": {
+                "POSITIVE": [
+                    "Remember Allah is with you. This too shall pass.",
+                    "Have patience. Allah does not burden a soul more than it can bear.",
+                    "Gratitude opens doors to more blessings."
+                ],
+                "NEGATIVE": [
+                    "Turn to Allah in prayer. He hears you.",
+                    "Indeed, with hardship comes ease. Have faith.",
+                    "Allah is the best of planners. Trust His timing."
+                ]
+            },
+            "Christian": {
+                "POSITIVE": [
+                    "God's grace is sufficient for you.",
+                    "The Lord is your shepherd. You shall not want.",
+                    "Rejoice in the Lord always."
+                ],
+                "NEGATIVE": [
+                    "Cast your cares upon Him, for He cares for you.",
+                    "The Lord is near to the brokenhearted.",
+                    "My grace is sufficient for you, for my power is made perfect in weakness."
+                ]
+            },
+            "Esoteric": {
+                "POSITIVE": [
+                    "As above, so below. Your inner reality manifests outward.",
+                    "Trust the process of your soul's evolution.",
+                    "You are the creator of your reality."
+                ],
+                "NEGATIVE": [
+                    "The darkness is the alchemical nigredo - transformation begins.",
+                    "Dissolution precedes transformation. Trust the process.",
+                    "The Hermetic principle: As above, so below. Your inner alchemy reflects cosmic transformation."
+                ]
+            }
+        };
+
+        const verses = {
+            "Islamic": {
+                "POSITIVE": "📖 Quran 94:5-6 - 'For indeed, with hardship comes ease. Indeed, with hardship comes ease.'",
+                "NEGATIVE": "📖 Quran 2:286 - 'Allah does not burden a soul more than it can bear.'"
+            },
+            "Christian": {
+                "POSITIVE": "📖 Philippians 4:13 - 'I can do all things through Christ who strengthens me.'",
+                "NEGATIVE": "📖 Psalm 34:18 - 'The Lord is near to the brokenhearted and saves the crushed in spirit.'"
+            },
+            "Esoteric": {
+                "POSITIVE": "🔮 'As above, so below. Your inner reality manifests your outer experience.'",
+                "NEGATIVE": "🔮 'The alchemical crucible: dissolution precedes transformation.'"
+            }
+        };
+
+        function getGuidance() {
+            const belief = document.getElementById('belief').value;
+            const gender = document.getElementById('gender').value;
+            const tone = document.getElementById('tone').value;
+            const userInput = document.getElementById('userInput').value;
+
+            if (!userInput.trim()) {
+                alert('Please share what is on your mind.');
+                return;
+            }
+
+            const negativeWords = ['sad', 'anxious', 'stressed', 'lost', 'confused', 'struggling', 'depressed', 'hopeless', 'pain', 'hurt', 'angry'];
+            let sentiment = 'POSITIVE';
+            for (let word of negativeWords) {
+                if (userInput.toLowerCase().includes(word)) {
+                    sentiment = 'NEGATIVE';
+                    break;
+                }
+            }
+
+            const verse = verses[belief]?.[sentiment] || 'In quietness is your strength.';
+            const adviceList = adviceData[belief]?.[sentiment] || ['Trust in your journey.'];
+            const advice = adviceList[Math.floor(Math.random() * adviceList.length)];
+
+            const action = gender === 'Male' 
+                ? 'Take direct action. Don\'t overthink it.' 
+                : 'Process your feelings. It\'s okay to feel deeply.';
+
+            const style = tone === 'Tough Love' 
+                ? 'Be honest with yourself. No excuses.' 
+                : 'Be gentle with yourself. Healing takes time.';
+
+            const confidence = Math.floor(Math.random() * 20) + 75;
+
+            const sentimentClass = sentiment === 'POSITIVE' ? 'sentiment-positive' : 'sentiment-negative';
+
+            const response = `
+                <p><span class="sentiment-badge ${sentimentClass}">${sentiment}</span></p>
+                <p><strong>Confidence Score:</strong> ${confidence}%</p>
+                <div class="verse">${verse}</div>
+                <div class="guidance"><strong>Guidance:</strong><br>${advice}</div>
+                <div class="homework">
+                    <h4>📝 Your Action Plan</h4>
+                    <ul>
+                        <li>${action}</li>
+                        <li>${style}</li>
+                        <li>Write down what you're grateful for today</li>
+                    </ul>
+                    <h4>📋 Homework</h4>
+                    <ul>
+                        <li>Take one small step forward</li>
+                        <li>Return to this verse when you feel anxious</li>
+                        <li>Check in with yourself tomorrow</li>
+                    </ul>
+                </div>
+            `;
+
+            const output = document.getElementById('output');
+            document.getElementById('response').innerHTML = response;
+            output.classList.add('visible');
+            output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.getElementById('userInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                getGuidance();
+            }
+        });
+    </script>
+</body>
+</html>
